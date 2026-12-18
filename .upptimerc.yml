@@ -1,31 +1,41 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+owner: BrenoKaffer
+repo: gabarita-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: App (estudo)
+    url: https://app.gabaritahub.com/login
+  - name: API e banco
+    url: https://app.gabaritahub.com/api/saude
+    expectedStatusCodes:
+      - 200
+    __dangerous__body_down_if_text_missing: '"ok":true'
+  - name: Site
+    url: https://gabaritahub.com
+  - name: Central de ajuda
+    url: https://help.gabaritahub.com
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.gabaritahub.com
+  logoUrl: https://gabaritahub.com/icon-192.png
+  name: Gabarita Hub · Status
+  introTitle: "Como está o Gabarita agora"
+  introMessage: Acompanhe se o app, a API e o site estão no ar. Se algo cair, a gente avisa aqui.
   navbar:
     - title: Status
       href: /
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+    - title: Voltar ao app
+      href: https://app.gabaritahub.com/home
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+workflowSchedule:
+  uptime: "*/5 * * * *"
+  responseTime: "0 23 * * *"
+  graphs: "0 0 * * *"
+  summary: "0 0 * * *"
+  staticSite: "0 1 * * *"
+  updateTemplate: "0 0 * * *"
+  updates: "0 3 * * *"
+
+i18n:
+  up: No ar
+  down: Fora do ar
+  degraded: Lento
